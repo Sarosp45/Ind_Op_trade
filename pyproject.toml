@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indian-options-ai-terminal"
+version = "0.1.0"
+description = "AI-powered Indian options trading terminal with explainable recommendations and risk controls."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "Market Terminal Team" }]
+dependencies = [
+    "aiosqlite>=0.20",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pydantic>=2.8",
+    "scikit-learn>=1.5",
+    "scipy>=1.14",
+    "sqlalchemy>=2.0",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+ui = [
+    "plotly>=5.24",
+    "pyqtgraph>=0.13",
+    "PySide6>=6.7",
+]
+indicators = [
+    "TA-Lib>=0.4.32",
+]
+ml = [
+    "lightgbm>=4.5",
+    "xgboost>=2.1",
+]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+market-terminal = "market_terminal.cli:main"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["market_terminal"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_return_any = true
+disallow_untyped_defs = true

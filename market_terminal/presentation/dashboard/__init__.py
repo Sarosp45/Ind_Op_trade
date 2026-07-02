@@ -1,0 +1,2 @@
+"""Recommendation dashboard presentation components."""
+

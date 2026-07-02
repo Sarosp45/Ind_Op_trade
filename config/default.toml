@@ -1,0 +1,45 @@
+[app]
+name = "AI Indian Options Trading Terminal"
+environment = "local"
+
+[database]
+url = "sqlite:///data/market_terminal.db"
+
+[logging]
+level = "INFO"
+file = "logs/market_terminal.log"
+
+[market_data]
+mode = "paper"
+refresh_interval_seconds = 5
+dashboard_symbols = ["NIFTY", "SENSEX", "BANKNIFTY", "BANKEX"]
+timeout_seconds = 15
+max_retries = 2
+
+[market_data.nse]
+base_url = "https://www.nseindia.com"
+bootstrap_path = "/option-chain"
+contract_info_path = "/api/option-chain-contract-info"
+option_chain_path = "/api/option-chain-v3"
+
+[market_data.bse]
+base_url = "https://api.bseindia.com/BseIndiaAPI/api"
+referer_url = "https://beta.bseindia.com/stock-share-price/future-options/derivatives/1/"
+expiry_path = "/ddlExpiry_New/w"
+option_chain_path = "/DerivOptionChain_IV/w"
+
+[market_data.lot_sizes]
+NIFTY = 65
+BANKNIFTY = 30
+FINNIFTY = 65
+MIDCPNIFTY = 120
+SENSEX = 20
+BANKEX = 30
+
+[risk]
+capital = 1000000
+max_risk_per_trade_pct = 1.0
+max_daily_loss_pct = 3.0
+max_open_positions = 4
+max_lots_per_trade = 6
+default_lot_size = 50
